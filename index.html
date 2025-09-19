@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Libro Interactivo</title>
+  <style>
+    body {
+      font-family: Georgia, serif;
+      background-color: #f4f1ea;
+      color: #333;
+      text-align: center;
+      padding: 50px;
+    }
+    #page {
+      font-size: 20px;
+      margin: 30px auto;
+      padding: 20px;
+      max-width: 600px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      min-height: 200px;
+    }
+    button {
+      background-color: #8b5e3c;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <h1>leeme </h1>
+
+  <!-- Contenedor de la página -->
+  <div id="page"></div>
+
+  <!-- Botones para navegar -->
+  <div>
+    <button id="prevBtn">Anterior</button>
+    <button id="nextBtn">Siguiente</button>
+  </div>
+
+  <script>
+    const pages = [
+      "Página 1: Había una vez una persoana no tenia un rumbo fijo en la vida a esta persona la llameros T, un dia T conocio a una persona a esa persoana le diremos A, para T era una simple amistad donde salian, hablaban y se acompañaban. hasta que un dia todo cambio para T ",
+      "Página 2: en una de salidas donde T no sabia que hacer estuvo con A hablando bastante tiempo y en ese momento T empezo a sentir cosas que nunca habia sentido, wra una experiensa nueva para T. T no supo como reaccionar ni tampoco como decirle A porque no sabia como A iba reaccionar y si lo iba a alejar por eso. paso mucho tiempo paes que el le pudiera decir algo ",
+      "Página 3: Al llegar ese dia donde T le dijo lo que sentia A y A lo acepto, T fue la persona mas feliz, habia algunos dias donde T sentia que no merecia A para T A era la persona mas linda,intelignete y maravillosa que podia existir y T solo se veia comp una persona normal sin un rumbo pero A le daba esa motivacion de tener un rumbo",
+      "Página 4: la verdad T no le quierebdar fin a este libro y sabe las cosas que ha echo, actitudes, acciones o incluso no cumpñir muchas de sus promesas pero T no ahi dia que quiera ver a A y mostrarle su corazon y que vea lo que siente por A, para T es dificil decir ciertas cosas pero el siempre le decia A lo que siente realmente por cartas, canciones, regalos y quiere que A sepa que todo lo que dice es de verdad y lo que siente y esta dispuesto hacer por el es de verdad ",
+      
+    ];
+
+    let currentPage = 0;
+
+    const pageElement = document.getElementById("page");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function showPage() {
+      pageElement.textContent = pages[currentPage];
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage === pages.length - 1;
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (currentPage > 0) {
+        currentPage--;
+        showPage();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentPage < pages.length - 1) {
+        currentPage++;
+        showPage();
+      }
+    });
+
+    // Iniciar en la primera página
+    showPage();
+  </script>
+</body>
+</html>
